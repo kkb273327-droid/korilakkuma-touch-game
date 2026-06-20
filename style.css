@@ -1,0 +1,263 @@
+@import url('https://fonts.googleapis.com/css2?family=Jua&display=swap');
+
+:root {
+  font-family: "Jua", "Malgun Gothic", sans-serif;
+  color: #593b36;
+  background: #fff7f8;
+}
+
+* {
+  box-sizing: border-box;
+  cursor: none !important;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100svh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 15%, #fff 0 5%, transparent 18%),
+    linear-gradient(145deg, #fff9f6, #ffecef);
+}
+
+button { font: inherit; }
+
+.game, .scene {
+  width: 100%;
+  height: 100svh;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(1.025);
+  transition: opacity .42s ease, transform .42s ease, visibility .42s;
+}
+
+.scene.is-active {
+  visibility: visible;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.picture {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 22px 55px rgb(97 53 62 / 18%);
+}
+
+.picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.picture--intro {
+  aspect-ratio: 730 / 1456;
+  height: min(94svh, 920px);
+}
+
+.picture--love {
+  aspect-ratio: 1040 / 1024;
+  width: min(94vw, 96svh, 920px);
+}
+
+.picture--love.picture--love-portrait {
+  aspect-ratio: 720 / 1452;
+  width: auto;
+  height: min(94svh, 920px);
+}
+
+.picture--play {
+  aspect-ratio: 1069 / 992;
+  width: min(94vw, 99svh, 920px);
+}
+
+.picture--error {
+  aspect-ratio: 1287 / 816;
+  width: min(96vw, 145svh, 1050px);
+}
+
+.speech {
+  position: absolute;
+  z-index: 3;
+  padding: .72em 1.18em;
+  border: 4px solid #56362f;
+  border-radius: 999px;
+  background: #fff;
+  color: #56362f;
+  font-size: clamp(18px, 3.5vmin, 32px);
+  line-height: 1;
+  white-space: nowrap;
+  filter: drop-shadow(0 6px 0 rgb(86 54 47 / 12%));
+  animation: bubble-in .55s cubic-bezier(.2, .9, .25, 1.2) both;
+}
+
+.speech::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  right: 26%;
+  bottom: -12px;
+  border-right: 4px solid #56362f;
+  border-bottom: 4px solid #56362f;
+  background: white;
+  transform: rotate(45deg);
+}
+
+.speech--intro { top: 4.5%; left: 8%; }
+.speech--play { top: 4%; left: 50%; transform: translateX(-50%); }
+.speech--error { top: 11%; left: 50%; transform: translateX(-50%); }
+
+.start-button {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 3.5%;
+  width: 72%;
+  padding: .58em 1em .52em;
+  border: 4px solid #613d35;
+  border-radius: 999px;
+  background: linear-gradient(#ff99b4, #f47498);
+  box-shadow: 0 8px 0 #b94868, 0 14px 25px rgb(125 47 69 / 25%);
+  color: white;
+  font-size: clamp(25px, 5vmin, 42px);
+  letter-spacing: .08em;
+  text-shadow: 0 2px 0 rgb(97 61 53 / 20%);
+  cursor: pointer;
+  transform: translateX(-50%);
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+
+.start-button:hover { transform: translateX(-50%) translateY(-3px) scale(1.025); }
+.start-button:active { transform: translateX(-50%) translateY(5px); box-shadow: 0 3px 0 #b94868; }
+.start-button:focus-visible, .pet-zone:focus-visible { outline: 5px solid #ffcc45; outline-offset: 4px; }
+
+.pet-zone {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: transparent;
+  cursor: default;
+  pointer-events: none;
+}
+
+.pet-shape {
+  pointer-events: all;
+  cursor: pointer;
+}
+
+.pet-shape:hover { filter: drop-shadow(0 0 12px rgb(255 119 157 / 42%)); }
+
+.scene--love {
+  background:
+    radial-gradient(circle at 50% 45%, #fff 0 18%, #ffe3eb 52%, #ffc7d8 100%);
+}
+
+.scene--error {
+  background: radial-gradient(circle at 50% 55%, #fff 0 35%, #fff2e5 100%);
+}
+
+.custom-cursor {
+  position: fixed;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  width: 76px;
+  height: 76px;
+  background: transparent url("코리락쿠마/손-투명.png") center / contain no-repeat;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-97%, -50%);
+  transition: opacity .12s ease;
+}
+
+.custom-cursor.is-visible { opacity: 1; }
+.custom-cursor.is-tapping { animation: hand-tap .38s ease-out; }
+
+.picture--love { animation: happy-pop .72s cubic-bezier(.18, .9, .25, 1.25) both; }
+
+.love-glow {
+  position: absolute;
+  width: min(88vmin, 760px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 4deg, #fff0 0 8deg, #fff8 8deg 15deg);
+  animation: glow-turn 20s linear infinite;
+}
+
+.hearts { position: absolute; inset: 0; pointer-events: none; }
+
+.hearts span {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  color: #ff5f8f;
+  font-family: Arial, sans-serif;
+  font-size: calc(44px * var(--s));
+  opacity: 0;
+  filter: drop-shadow(0 4px 2px rgb(199 60 99 / 18%));
+  animation: heart-float 2.1s var(--d) ease-in-out infinite;
+}
+
+@keyframes bubble-in {
+  from { opacity: 0; scale: .7; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes happy-pop {
+  0% { opacity: 0; transform: scale(.82) rotate(-2deg); }
+  65% { transform: scale(1.035) rotate(1deg); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes heart-float {
+  0% { opacity: 0; transform: translateY(24px) scale(.5) rotate(-12deg); }
+  28%, 70% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-44px) scale(1.15) rotate(12deg); }
+}
+
+@keyframes glow-turn { to { transform: rotate(360deg); } }
+
+@keyframes hand-tap {
+  0% { scale: .72; }
+  45% { scale: 1.08; }
+  100% { scale: 1; }
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .picture--play { width: min(96vw, 99svh, 920px); }
+  .speech--play { top: 2.5%; font-size: clamp(17px, 5vw, 29px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  * { cursor: auto !important; }
+  .custom-cursor { display: none; }
+  .mobile-touch .custom-cursor {
+    display: block;
+    width: 72px;
+    height: 72px;
+  }
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fff4f7" />
+    <title>코리락쿠마 쓰다듬기</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game" aria-live="polite">
+      <section class="scene scene--intro is-active" id="introScene" aria-label="시작 화면">
+        <div class="picture picture--intro">
+          <img src="코리락쿠마/배경1.png" alt="야구 방망이를 들고 있는 코리락쿠마" />
+          <div class="speech speech--intro">나를 만져라.</div>
+          <button class="start-button" id="startButton" type="button">시작</button>
+        </div>
+      </section>
+
+      <section class="scene scene--play" id="playScene" aria-label="코리락쿠마 쓰다듬기 화면">
+        <div class="picture picture--play">
+          <img src="코리락쿠마/시작 1.png" alt="쓰다듬어 주기를 기다리는 코리락쿠마" />
+          <div class="speech speech--play">나를 쓰다듬어 주세요</div>
+
+          <svg class="pet-zone" viewBox="0 0 1069 992" preserveAspectRatio="none" aria-label="코리락쿠마 쓰다듬기" role="button" tabindex="0">
+            <g class="pet-shape">
+              <ellipse cx="535" cy="455" rx="300" ry="245" />
+              <ellipse cx="305" cy="246" rx="116" ry="112" />
+              <ellipse cx="765" cy="242" rx="116" ry="112" />
+              <ellipse cx="535" cy="745" rx="205" ry="220" />
+              <ellipse cx="334" cy="665" rx="85" ry="120" transform="rotate(-18 334 665)" />
+              <ellipse cx="737" cy="665" rx="85" ry="120" transform="rotate(18 737 665)" />
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="scene scene--error" id="errorScene" aria-label="코리락쿠마가 잘못된 터치를 알려주는 화면">
+        <div class="picture picture--error">
+          <img src="코리락쿠마/오류.png" alt="잘못된 곳을 만져서 서운해하는 코리락쿠마" />
+          <div class="speech speech--error">나를 쓰다듬으라니까?</div>
+        </div>
+      </section>
+
+      <section class="scene scene--love" id="loveScene" aria-label="좋아하는 코리락쿠마 반응 화면">
+        <div class="love-glow" aria-hidden="true"></div>
+        <div class="picture picture--love">
+          <img id="reactionImage" src="코리락쿠마/터치 리얼.png" alt="쓰다듬을 받아 행복해하는 코리락쿠마" />
+          <div class="hearts" aria-hidden="true">
+            <span style="--x: 8%; --y: 36%; --d: 0s; --s: 1.1">♥</span>
+            <span style="--x: 84%; --y: 24%; --d: .12s; --s: .8">♥</span>
+            <span style="--x: 12%; --y: 64%; --d: .3s; --s: .72">♥</span>
+            <span style="--x: 82%; --y: 58%; --d: .42s; --s: 1.25">♥</span>
+            <span style="--x: 21%; --y: 19%; --d: .56s; --s: .56">♥</span>
+            <span style="--x: 73%; --y: 76%; --d: .7s; --s: .65">♥</span>
+            <span style="--x: 89%; --y: 43%; --d: .86s; --s: .5">♥</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div class="custom-cursor" aria-hidden="true"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
